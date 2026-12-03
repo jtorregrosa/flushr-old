@@ -22,7 +22,7 @@ import warnings
 from bleachbit import DeepScan, FileUtilities, IS_WINDOWS
 from bleachbit.Action import FileActionProvider
 from bleachbit.Cleaner import backends
-from bleachbit.Constant import EMPTY_SPACE_WARNING
+from bleachbit.Constant import EMPTY_SPACE_WARNING, FILE_LINE_TAG
 from bleachbit.GtkShim import ignore_pygobject_asyncio_warnings
 from bleachbit.Language import get_text as _, nget_text as ngettext
 from bleachbit.FileUtilities import close_delete_parent_lock
@@ -177,7 +177,7 @@ class Worker:
             if ret['label']:
                 # the label may be a hidden operation
                 # (e.g., win.shell.change.notify)
-                self.ui.append_text(line)
+                self.ui.append_text(line, FILE_LINE_TAG)
 
     def clean_operation(self, operation):
         """Perform a single cleaning operation"""

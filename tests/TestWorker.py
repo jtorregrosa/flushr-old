@@ -22,6 +22,7 @@ import bleachbit
 from bleachbit import CLI, Command, FileUtilities
 from bleachbit.Action import ActionProvider
 from bleachbit.Cleaner import backends
+from bleachbit.Constant import FILE_LINE_TAG
 from bleachbit.Process import process_cache
 from bleachbit.Worker import Worker, format_minutes_remaining
 
@@ -486,6 +487,24 @@ class WorkerTestCase(common.BleachbitTestCase):
         self.assertEqual(worker.total_special, 0)
         self.assertEqual(worker.total_errors, 0)
         self.assertEqual(worker.total_deleted, 2)
+
+    def test_file_lines_tagged(self):
+        """Each file line carries FILE_LINE_TAG, so the GUI can batch them"""
+        filename = self.mkstemp(prefix='bleachbit-test-worker')
+        backends['test'] = TestCleaner.actions_to_cleaner(
+            [f'<action command="delete" search="file" path="{filename}"/>'])
+        self.addCleanup(backends.pop, 'test', None)
+        ui = CLI.CliCallback(quiet=True)
+        with mock.patch.object(ui, 'append_text') as append_text:
+            for _dummy in Worker(ui, False, {'test': ['option1']}).run():
+                pass
+        tagged = [c.args[0] for c in append_text.call_args_list
+                  if c.args[1:] == (FILE_LINE_TAG,)]
+        self.assertEqual(len(tagged), 1)
+        self.assertIn(filename, tagged[0])
+        # The totals are plain text
+        self.assertTrue(
+            any(len(c.args) == 1 for c in append_text.call_args_list))
 
     def test_abort(self):
         """Abort stops before the next option and skips the deep scan"""

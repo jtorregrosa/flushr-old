@@ -24,6 +24,7 @@ from tests.common import pytest
 
 import bleachbit
 from bleachbit.Cleaner import Cleaner, backends
+from bleachbit.Constant import FILE_LINE_TAG
 from bleachbit.GtkShim import Gdk, Gio, GLib, GObject, Gtk, is_gtk_available
 from bleachbit.Language import get_supported_language_code_name_dict, setup_translation
 from bleachbit.Language import get_text as _
@@ -190,6 +191,29 @@ class GUITestCase(common.BleachbitTestCase):
             gui.append_text(test_str + "\n", tag='error')
             gui.append_text(f"Deleting file: /path/to/file_{test_str}.txt\n")
         self.refresh_gui()
+
+    @pytest.mark.no_xdist
+    def test_append_text_file_lines(self):
+        """File lines go in one insert, up to a cap, then a count of the rest"""
+        gui = self.get_window()
+        buf = gui.textbuffer
+        buf.set_text('')
+        # pylint: disable=protected-access
+        gui._file_lines = None
+        gui._file_lines_shown = gui._file_lines_hidden = 0
+        with mock.patch('bleachbit.GuiWindow.MAX_FILE_LINES', 3):
+            for i in range(5):
+                gui.append_text(f'Delete 1B file{i}\n', FILE_LINE_TAG)
+            # Queued for the idle loop, not inserted one by one
+            self.assertEqual(buf.get_text(
+                buf.get_start_iter(), buf.get_end_iter(), False), '')
+            gui.append_text('Disk space to be recovered: 5B\n')
+        self.refresh_gui()
+        text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
+        self.assertEqual(text.splitlines(), [
+            'Delete 1B file0', 'Delete 1B file1', 'Delete 1B file2',
+            '... and 2 more files, not listed',
+            'Disk space to be recovered: 5B'])
 
     def test_get_window_info(self):
         """Test get_window_info"""

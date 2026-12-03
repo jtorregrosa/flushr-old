@@ -38,3 +38,7 @@ EMPTY_SPACE_WARNING = _("Wiping empty space removes traces of files that were "
 # Expert mode is an option in the preferences to relax guardrails.
 REQUIRES_EXPERT_MODE = _("This option requires expert mode. "
                          "Enable it in Preferences.")
+
+# Tag of the one-line-per-file results the worker sends to the UI, which
+# may batch or truncate them
+FILE_LINE_TAG = 'file'

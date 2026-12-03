@@ -14,7 +14,7 @@ import time
 import bleachbit
 from bleachbit import APP_NAME, Cleaner, FileUtilities, GuiBasic, Language, SystemInformation, appicon_path, windows10_theme_path, IS_MAC, IS_WINDOWS
 from bleachbit.Cleaner import backends, register_cleaners
-from bleachbit.Constant import REQUIRES_EXPERT_MODE
+from bleachbit.Constant import FILE_LINE_TAG, REQUIRES_EXPERT_MODE
 from bleachbit.GUI import logger
 from bleachbit.General import sanitize_surrogates
 from bleachbit.GtkShim import GLib, Gdk, Gio, Gtk, require_gtk
@@ -23,7 +23,7 @@ from bleachbit.GuiStartup import get_startup_messages
 from bleachbit.GuiTreeModels import TreeDisplayModel, TreeInfoModel
 from bleachbit.GuiUtil import (clear_clipboard, detect_dark_background, get_font_size_from_name,
                                get_window_info, notify, resolve_icon_name, threaded)
-from bleachbit.Language import get_text as _
+from bleachbit.Language import get_text as _, nget_text as ngettext
 from bleachbit.Options import options
 from bleachbit.Wipe import detect_orphaned_wipe_files
 
@@ -34,6 +34,11 @@ if IS_WINDOWS:
 require_gtk()
 
 bleachbit.log_startup_time('GuiWindow imported')
+
+# File lines the log shows per run. Inserting each one into the text view
+# slows the scan, which shares the main loop, and a view of ~100k lines
+# turns sluggish. The totals still count every file.
+MAX_FILE_LINES = 2000
 
 
 def _iter_rows(model, parent=None):
@@ -56,6 +61,9 @@ class GUI(InfoBarMixin, Gtk.ApplicationWindow):
     _showed_startup_messages = False
     _scroll_pending = False
     _scroll_again = False
+    _file_lines = None  # queued for the next insert
+    _file_lines_shown = 0
+    _file_lines_hidden = 0
     _register_generation = 0
     _app_menu_generation = None
     _quit_after_worker = False
@@ -589,6 +597,11 @@ class GUI(InfoBarMixin, Gtk.ApplicationWindow):
         if self.textbuffer is None:
             # textbuffer was destroyed.
             return
+        if tag == FILE_LINE_TAG:
+            self._queue_file_line(text)
+            return
+        # Keep the order: queued file lines go before this text
+        self._flush_file_lines(note_hidden=True)
         if not __iter:
             __iter = self.textbuffer.get_end_iter()
         text = sanitize_surrogates(text)
@@ -601,6 +614,39 @@ class GUI(InfoBarMixin, Gtk.ApplicationWindow):
         # as seen on Ubuntu 9.04 with Italian and Spanish.
         if scroll:
             self._queue_scroll()
+
+    def _queue_file_line(self, text):
+        """Queue a file line, inserted with the others on the next idle"""
+        if self._file_lines_shown >= MAX_FILE_LINES:
+            self._file_lines_hidden += 1
+            return
+        self._file_lines_shown += 1
+        if self._file_lines is None:
+            self._file_lines = []
+            GLib.idle_add(self._flush_file_lines)
+        self._file_lines.append(text)
+
+    def _flush_file_lines(self, note_hidden=False):
+        """Insert the queued file lines in one go
+
+        note_hidden adds a line counting the files left out since the last
+        note, as before the totals at the end of a run.
+        """
+        text = ''.join(self._file_lines or ())
+        self._file_lines = None
+        if note_hidden and self._file_lines_hidden:
+            hidden = self._file_lines_hidden
+            self._file_lines_hidden = 0
+            # TRANSLATORS: Shown in the log after the first files of a
+            # preview or clean, in place of the rest. %d is how many.
+            text += ngettext('... and %d more file, not listed\n',
+                             '... and %d more files, not listed\n',
+                             hidden) % hidden
+        if text and self.textbuffer is not None:
+            self.textbuffer.insert(self.textbuffer.get_end_iter(),
+                                   sanitize_surrogates(text))
+            self._queue_scroll()
+        return False
 
     def _queue_scroll(self):
         """Scroll the log to the end from the idle loop"""
@@ -773,6 +819,9 @@ class GUI(InfoBarMixin, Gtk.ApplicationWindow):
         try:
             self.set_sensitive(False)
             self.textbuffer.set_text("")
+            self._file_lines = None
+            self._file_lines_shown = 0
+            self._file_lines_hidden = 0
             self.progressbar.show()
             operations = self._filter_operations_for_expert_mode(
                 operations, really_delete)
