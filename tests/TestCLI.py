@@ -37,7 +37,7 @@ from bleachbit.CLI import (
     preview_or_clean,
     process_cmd_line)
 from bleachbit.General import get_executable, run_external
-from bleachbit.GtkShim import gtk_may_be_available
+from bleachbit.GtkShim import gtk_may_be_available, is_gtk_available
 from bleachbit import FileUtilities, Options, IS_WINDOWS, IS_POSIX
 
 RUN_EXTERNAL_TIMEOUT = 30
@@ -731,6 +731,8 @@ class CLITestCase(common.BleachbitTestCase):
         # When running tests without elevated privileges, then --no-uac shows
         # the UAC dialog, requiring user interaction. Also, the parent
         # closes immediately, but the child continues, causing test to fail.
+        if not is_gtk_available():
+            self.skipTest('GTK is not available')
         args = (get_executable(), '-m',
                 'bleachbit.CLI', '--gui', '--exit', '--no-uac')
         (rc, _stdout, stderr) = run_external(
