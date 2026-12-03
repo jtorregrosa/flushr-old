@@ -383,4 +383,4 @@ def get_user_agent():
     if (gtk_ver := get_gtk_version()):
         parts.append(f'GTK {gtk_ver}')
 
-    return f"BleachBit/{APP_VERSION} ({'; '.join(parts)})"
+    return f"Flushr/{APP_VERSION} ({'; '.join(parts)})"

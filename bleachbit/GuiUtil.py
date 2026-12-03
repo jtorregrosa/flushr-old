@@ -326,7 +326,7 @@ def notify_gi(msg):
         from gi.repository import Notify
     if Notify.init(APP_NAME):
         notification_obj = Notify.Notification.new(
-            'BleachBit', msg, 'bleachbit')
+            'Flushr', msg, 'bleachbit')
         notification_obj.set_hint(
             "desktop-entry", GLib.Variant('s', 'bleachbit'))
         try:

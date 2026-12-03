@@ -206,7 +206,7 @@ def _get_windows_permission_issues(options_file, options_dir=None):
                 has_error = True
                 lines.append(
                     'Configuration folder permissions lock out non-elevated '
-                    'processes (issue #2401); run BleachBit with administrator '
+                    'processes (issue #2401); run Flushr with administrator '
                     'privileges to repair them')
         except Exception as e:
             has_error = True
@@ -414,7 +414,7 @@ def get_startup_messages(auto_exit):
         ret_msgs.append((
             # TRANSLATORS: Warning shown on startup when running BleachBit as root on Linux.
             # It means, for example, that cleaning a browser will clean root's browser data.
-            _('You are running BleachBit with administrative privileges for cleaning '
+            _('You are running Flushr with administrative privileges for cleaning '
               'shared parts of the system, and references to the user profile folder '
               'will clean only the root account.'), False))
     if IS_WINDOWS:
@@ -422,7 +422,7 @@ def get_startup_messages(auto_exit):
         if options.get('shred') and not IsUserAnAdmin():
             ret_msgs.append((
                 # TRANSLATORS: Warning shown on startup on Windows.
-                _('Run BleachBit with administrator privileges to improve the '
+                _('Run Flushr with administrator privileges to improve the '
                   'accuracy of overwriting the contents of files.'), False))
         if Windows.is_ots_elevation():
             ret_msgs.append((
@@ -432,7 +432,7 @@ def get_startup_messages(auto_exit):
                 _('You elevated privileges using a different account to clean '
                   'shared parts of the system. User-specific paths will refer to '
                   'the administrator account, so to clean your profile, run '
-                  'BleachBit again as a standard user.'), False))
+                  'Flushr again as a standard user.'), False))
 
         if 'windowsapps' in sys.executable.lower():
             ret_msgs.append((
@@ -455,10 +455,10 @@ def get_startup_messages(auto_exit):
                 # lacks Full Disk Access. "Full Disk Access", "System
                 # Settings", and "Privacy & Security" are names of macOS
                 # features and settings: match Apple's localization.
-                _('BleachBit may not have Full Disk Access. Without it, macOS blocks '
+                _('Flushr may not have Full Disk Access. Without it, macOS blocks '
                   'access to some files, and some cleaners will not work.\n\n'
                   'To fix this, open System Settings > Privacy & Security > Full Disk '
-                  'Access, turn on BleachBit, and then restart BleachBit.'), True))
+                  'Access, turn on Flushr, and then restart Flushr.'), True))
 
     # The outdated-build notice is the offline fallback used only when
     # the online update check cannot report whether a newer version

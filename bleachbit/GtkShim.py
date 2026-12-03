@@ -192,7 +192,7 @@ def _build_error_html(error, traceback_text=None):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>BleachBit Error</title>
+<title>Flushr Error</title>
 <style>
 body {{ font-family: sans-serif; margin: 2em; }}
 pre {{ background: #f4f4f4; padding: 1em; overflow-x: auto; }}
@@ -219,8 +219,8 @@ function copyBugReport() {{
 </script>
 </head>
 <body>
-<h2>BleachBit cannot start</h2>
-<p id="pygobject-unknown-error">BleachBit failed to load its graphical interface.</p>
+<h2>Flushr cannot start</h2>
+<p id="pygobject-unknown-error">Flushr failed to load its graphical interface.</p>
 <p>Error: {esc(str(error))}</p>
 <p><a id="get-help" href="{esc(HELP_URL)}">Get help</a></p>
 <h3>Copy this for a bug report</h3>
@@ -240,7 +240,7 @@ def _show_windows_error_dialog(title, html_content):
     """
     assert IS_WINDOWS
     prompt = (
-        "BleachBit failed to load the graphical interface.\n\n"
+        "Flushr failed to load the graphical interface.\n\n"
         "This may be a bug or a broken installation."
         "\n\nSave error details to file and open in browser?"
     )
@@ -272,7 +272,7 @@ def _handle_gtk_import_error(error):
         return
     html_content = _build_error_html(
         error, traceback_text=format_exc())
-    _show_windows_error_dialog('BleachBit', html_content)
+    _show_windows_error_dialog('Flushr', html_content)
 
 
 def _check_display_available():

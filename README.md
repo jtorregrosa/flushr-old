@@ -1,10 +1,14 @@
-# BleachBit
+# Flushr
 
-BleachBit cleans files to free disk space and to maintain privacy.
+Flushr cleans files to free disk space and to maintain privacy.
+
+Flushr is a fork of [BleachBit](https://github.com/bleachbit/bleachbit) by Andrew Ziem and contributors, focused on security fixes, up-to-date dependencies and speed. It is not affiliated with or endorsed by the BleachBit project. Like BleachBit, it is licensed under the GNU GPL version 3 or later: see [COPYING](COPYING).
+
+The internal Python package, scripts and packaging files keep the `bleachbit` name so that upstream changes merge cleanly. Flushr stores its settings apart from BleachBit, in `~/.config/flushr/flushr.ini` on Linux and `%APPDATA%\Flushr\flushr.ini` on Windows, and portable mode is enabled by a `flushr.ini` next to the executable. The update check is turned off, since the update service belongs to BleachBit.
 
 ## Running from source
 
-To run BleachBit without installation, first install the system dependencies,
+To run Flushr without installation, first install the system dependencies,
 then build the translations and run it:
 
 ```sh

@@ -21,7 +21,7 @@ import os
 import bleachbit
 
 
-APP_DESCRIPTION = "BleachBit frees space and maintains privacy by quickly wiping files you don't need and didn't know you had."
+APP_DESCRIPTION = "Flushr, a fork of BleachBit, frees space and maintains privacy by quickly wiping files you don't need and didn't know you had."
 
 
 def run_setup(args=None):
@@ -29,7 +29,7 @@ def run_setup(args=None):
     if args is None:
         args = {}
     from setuptools import setup
-    setup(name='bleachbit',
+    setup(name='flushr',
           version=bleachbit.APP_VERSION,
           description=bleachbit.APP_NAME,
           long_description=APP_DESCRIPTION,

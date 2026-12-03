@@ -116,7 +116,7 @@ class BuildErrorHtmlTestCase(unittest.TestCase):
         )
         self.assertIn('<!DOCTYPE html>', html)
         self.assertIn('<html', html)
-        self.assertIn('BleachBit cannot start', html)
+        self.assertIn('Flushr cannot start', html)
 
 
 class ShowWindowsErrorDialogTestCase(unittest.TestCase):

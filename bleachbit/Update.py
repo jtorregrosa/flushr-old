@@ -74,7 +74,7 @@ def update_dialog(parent, updates):
     from bleachbit.GuiBasic import open_url
     dlg = Gtk.Dialog(
         # TRANSLATORS: Title of the software update dialog.
-        title=_("Update BleachBit"),
+        title=_("Update Flushr"),
         transient_for=parent,
         modal=True,
         destroy_with_parent=True)

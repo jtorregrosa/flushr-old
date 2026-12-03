@@ -17,14 +17,14 @@ import time
 from bleachbit import Log
 
 APP_VERSION = "6.0.7"
-APP_NAME = "BleachBit"
+APP_NAME = "Flushr"
 APP_URL = "https://www.bleachbit.org"
 APP_COPYRIGHT = "Copyright (C) 2008-2026 Andrew Ziem"
 
 socket_timeout = 10
 
 if sys.version_info < (3, 8, 0):
-    sys.stderr.write('BleachBit requires Python version 3.8 or later\n')
+    sys.stderr.write(APP_NAME + ' requires Python version 3.8 or later\n')
     sys.exit(1)
 
 # The frozen Windows GUI has no real stdout
@@ -109,8 +109,9 @@ def log_startup_time(name):
 
 
 # Setting below value to false disables update notification (useful
-# for packages in repositories).
-online_update_notification_enabled = True
+# for packages in repositories). Off in Flushr: the update service belongs
+# to upstream BleachBit and would offer its releases.
+online_update_notification_enabled = False
 
 #
 # Platform
@@ -216,19 +217,19 @@ def _home_dir():
 portable_mode = False
 options_dir = None
 if IS_POSIX:
-    options_dir = os.path.join(_home_dir(), ".config/bleachbit")
+    options_dir = os.path.join(_home_dir(), ".config/flushr")
 elif IS_WINDOWS:
-    if os.path.exists(os.path.join(bleachbit_exe_path, 'bleachbit.ini')):
+    if os.path.exists(os.path.join(bleachbit_exe_path, 'flushr.ini')):
         # portable mode
         portable_mode = True
         options_dir = bleachbit_exe_path
     else:
         # installed mode
-        options_dir = os.path.expandvars(r"${APPDATA}\BleachBit")
+        options_dir = os.path.expandvars(r"${APPDATA}\Flushr")
 
 options_dir = os.environ.get('BLEACHBIT_TEST_OPTIONS_DIR', options_dir)
 
-options_file = os.path.join(options_dir, "bleachbit.ini")
+options_file = os.path.join(options_dir, "flushr.ini")
 
 # check whether the application is running from the source tree
 if not portable_mode:

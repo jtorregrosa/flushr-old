@@ -2054,13 +2054,13 @@ msgstr "Asentem n tukksa"
 #. chooses to shred settings and quit.
 #: ../bleachbit/GuiBasic.py
 msgid ""
-"This function deletes all BleachBit settings and then quits the application. "
-"Use this to hide your use of BleachBit or to reset its settings. The next "
-"time you start BleachBit, the settings will initialize to default values."
+"This function deletes all Flushr settings and then quits the application. "
+"Use this to hide your use of Flushr or to reset its settings. The next "
+"time you start Flushr, the settings will initialize to default values."
 msgstr ""
-"Tawuri-a tekkes akk iɣewwaṛen n BleachBit, sakin teffeɣ seg usnas. Seqdec-"
-"itt akken ad teffreḍ aseqdec-ik·im n BleachBit neɣ ad terreḍ iɣewwaṛen-is "
-"ɣer wazalen n lexṣas. Mi ara talseḍ asenker n BleachBit, iɣewwaṛen ad uɣalen "
+"Tawuri-a tekkes akk iɣewwaṛen n Flushr, sakin teffeɣ seg usnas. Seqdec-"
+"itt akken ad teffreḍ aseqdec-ik·im n Flushr neɣ ad terreḍ iɣewwaṛen-is "
+"ɣer wazalen n lexṣas. Mi ara talseḍ asenker n Flushr, iɣewwaṛen ad uɣalen "
 "ɣer wazalen n lexṣas."
 
 #. TRANSLATORS: This message appears in a dialog window when the user
@@ -2118,7 +2118,7 @@ msgid ""
 "browser:\n"
 "%s"
 msgstr ""
-"Acku teslekmeḍ BleachBit s umiḍan root, ldi aseɣwen-a s ufus deg yiminig "
+"Acku teslekmeḍ Flushr s umiḍan root, ldi aseɣwen-a s ufus deg yiminig "
 "Web:\n"
 "%s"
 
@@ -2376,8 +2376,8 @@ msgstr "Askar n umazzay"
 #. TRANSLATORS: Notice shown in an infobar after changing a preference
 #. that requires starting the application to be effective.
 #: ../bleachbit/GuiPreferences.py
-msgid "Restart BleachBit for full effect."
-msgstr "Ales asenker n BleachBit akken ad yettwasnes usenfel s lekmal-is."
+msgid "Restart Flushr for full effect."
+msgstr "Ales asenker n Flushr akken ad yettwasnes usenfel s lekmal-is."
 
 #. TRANSLATORS: Title for the preferences dialog
 #. TRANSLATORS: This menu item opens a dialog where the user can
@@ -2475,11 +2475,11 @@ msgstr "Ales tira ɣef ugbur n yifuyla akken ur d-ttwarran ara"
 #. TRANSLATORS: Tooltip for the shred checkbox in the preferences dialog.
 #: ../bleachbit/GuiPreferences.py
 msgid ""
-"Overwriting is ineffective on some file systems and with certain BleachBit "
+"Overwriting is ineffective on some file systems and with certain Flushr "
 "operations.  Overwriting is significantly slower."
 msgstr ""
 "Allus n tira ur d-yettak ara igmaḍ i yettwarǧan ɣef kra n yinagrawen n "
-"yifuyla u deg kra n temhalin n BleachBit. Yerna yesra aṭas n wakud ugar."
+"yifuyla u deg kra n temhalin n Flushr. Yerna yesra aṭas n wakud ugar."
 
 #. TRANSLATORS: Checkbox label in the preferences dialog.
 #: ../bleachbit/GuiPreferences.py
@@ -2552,7 +2552,7 @@ msgstr "Seqdec Fontconfig d amsadday n uskan n uḍris"
 msgid "May fix blurry or unreadable text. Requires restart."
 msgstr ""
 "Tezmer ad tseɣti aḍris ur iban ara akken iwata neɣ ur nettwaɣra ara. Ilaq ad "
-"talseḍ asenker n BleachBit."
+"talseḍ asenker n Flushr."
 
 #. TRANSLATORS: Section title on the preferences general page,
 #. labelling options for OS integration and advanced/developer features.
@@ -2582,7 +2582,7 @@ msgstr "Sken-d iznan n useɣti"
 #: ../bleachbit/GuiPreferences.py
 msgid "Choose a writable folder for each drive for which to wipe empty space."
 msgstr ""
-"Fren akaram i deg yezmer BleachBit ad yaru, i yal aḍebsi i deg tebɣiḍ ad "
+"Fren akaram i deg yezmer Flushr ad yaru, i yal aḍebsi i deg tebɣiḍ ad "
 "tesfḍeḍ tallunt tilemt."
 
 #. TRANSLATORS: In the preferences dialog, this button adds a path to
@@ -2601,8 +2601,8 @@ msgstr "Kkes"
 
 #. TRANSLATORS: Section title on the preferences languages page.
 #: ../bleachbit/GuiPreferences.py
-msgid "BleachBit interface language"
-msgstr "Tutlayt n ugrudem n BleachBit"
+msgid "Flushr interface language"
+msgstr "Tutlayt n ugrudem n Flushr"
 
 #. TRANSLATORS: Section title on the preferences languages page.
 #: ../bleachbit/GuiPreferences.py
@@ -2757,21 +2757,21 @@ msgstr "Sit ɣef ulugu deg tfeggagt n uzwel akken ad teldiḍ umuɣ n usnas."
 #. It means, for example, that cleaning a browser will clean root's browser data.
 #: ../bleachbit/GuiStartup.py
 msgid ""
-"You are running BleachBit with administrative privileges for cleaning shared "
+"You are running Flushr with administrative privileges for cleaning shared "
 "parts of the system, and references to the user profile folder will clean "
 "only the root account."
 msgstr ""
-"Teslekmeḍ BleachBit s tseglut n unedbal akken ad tesfḍeḍ iḥricen n unagraw i "
+"Teslekmeḍ Flushr s tseglut n unedbal akken ad tesfḍeḍ iḥricen n unagraw i "
 "cerken yiseqdacen. Ma yella ubrid yettawi ɣer ukaram n umaɣnu n useqdac, "
-"BleachBit ad yesfeḍ kan amiḍan root."
+"Flushr ad yesfeḍ kan amiḍan root."
 
 #. TRANSLATORS: Warning shown on startup on Windows.
 #: ../bleachbit/GuiStartup.py
 msgid ""
-"Run BleachBit with administrator privileges to improve the accuracy of "
+"Run Flushr with administrator privileges to improve the accuracy of "
 "overwriting the contents of files."
 msgstr ""
-"Selkem BleachBit s tseglut n unedbal akken ad tesnerniḍ tiseddi n wallus n "
+"Selkem Flushr s tseglut n unedbal akken ad tesnerniḍ tiseddi n wallus n "
 "tira ɣef ugbur n yifuyla."
 
 #. TRANSLATORS: Warning shown on startup on Windows when elevated
@@ -2781,11 +2781,11 @@ msgstr ""
 msgid ""
 "You elevated privileges using a different account to clean shared parts of "
 "the system. User-specific paths will refer to the administrator account, so "
-"to clean your profile, run BleachBit again as a standard user."
+"to clean your profile, run Flushr again as a standard user."
 msgstr ""
 "Tessuliḍ taseglut s useqdec n umiḍan-nniḍen akken ad tesfḍeḍ iḥricen n "
 "unagraw i cerken yiseqdacen. Iberdan usligen i useqdac ad awin ɣer umiḍan n "
-"unedbal. Ihi, akken ad tesfḍeḍ amaɣnu-ik·im, ales aselkem n BleachBit s "
+"unedbal. Ihi, akken ad tesfḍeḍ amaɣnu-ik·im, ales aselkem n Flushr s "
 "umiḍan n useqdac amagnu."
 
 #. TRANSLATORS: Warning shown on startup on Windows when running
@@ -2807,18 +2807,18 @@ msgstr ""
 #. features and settings: match Apple's localization.
 #: ../bleachbit/GuiStartup.py
 msgid ""
-"BleachBit may not have Full Disk Access. Without it, macOS blocks access to "
+"Flushr may not have Full Disk Access. Without it, macOS blocks access to "
 "some files, and some cleaners will not work.\n"
 "\n"
 "To fix this, open System Settings > Privacy & Security > Full Disk Access, "
-"turn on BleachBit, and then restart BleachBit."
+"turn on Flushr, and then restart Flushr."
 msgstr ""
-"Ahat BleachBit ur yesɛi ara adduf ummid ɣer uḍebsi. War adduf-a, macOS "
+"Ahat Flushr ur yesɛi ara adduf ummid ɣer uḍebsi. War adduf-a, macOS "
 "yessewḥal adduf ɣer kra n yifuyla, yerna kra n yifecka n usfaḍ ur tteddun "
 "ara.\n"
 "\n"
 "Akken ad tseɣtiḍ ugur-a, ldi Iɣewwaṛen n unagraw > Tabaḍnit d tɣellist > "
-"Adduf ummid ɣer uḍebsi, rmed BleachBit, sakin ales asenker-is."
+"Adduf ummid ɣer uḍebsi, rmed Flushr, sakin ales asenker-is."
 
 #. TRANSLATORS: Column header indicating whether the cleaner is active/enabled.
 #. Used in the tree view on the main screen.
@@ -2943,8 +2943,8 @@ msgstr "Mucceḍ"
 #. TRANSLATORS: Tooltip for the update button in the headerbar.
 #. 'Update' is a verb.
 #: ../bleachbit/GuiWindow.py
-msgid "Update BleachBit to the latest version"
-msgstr "Mucceḍ BleachBit ɣer lqem aneggaru"
+msgid "Update Flushr to the latest version"
+msgstr "Mucceḍ Flushr ɣer lqem aneggaru"
 
 #. TRANSLATORS: Hint shown when starting in fullscreen mode.
 #: ../bleachbit/GuiWindow.py
@@ -2955,10 +2955,10 @@ msgstr "Sit ɣef F11 akken ad teffɣeḍ seg uskar n ugdil aččuran."
 #. from an interrupted disk wipe operation are detected.
 #: ../bleachbit/GuiWindow.py
 msgid ""
-"BleachBit detected leftover files from an interrupted disk wipe operation. "
+"Flushr detected leftover files from an interrupted disk wipe operation. "
 "Would you like to preview them with an option to delete them?"
 msgstr ""
-"BleachBit yufa-d ifuyla i d-yeqqimen acku tamhelt n usfaḍ n uḍebsi "
+"Flushr yufa-d ifuyla i d-yeqqimen acku tamhelt n usfaḍ n uḍebsi "
 "tettwaḥbes. Tebɣiḍ ad twaliḍ taskant-nsen s taxtiṛit n tukksa-nsen?"
 
 #. TRANSLATORS: This message is shown on Windows when the configuration
@@ -2967,10 +2967,10 @@ msgstr ""
 #: ../bleachbit/GuiWindow.py
 #, python-format
 msgid ""
-"BleachBit detected a permissions issue with its configuration folder (%s). "
+"Flushr detected a permissions issue with its configuration folder (%s). "
 "Would you like to repair it?"
 msgstr ""
-"BleachBit yufa-d ugur n tsirag deg ukaram-is n twila (%s). Tebɣiḍ ad t-"
+"Flushr yufa-d ugur n tsirag deg ukaram-is n twila (%s). Tebɣiḍ ad t-"
 "tesegmeḍ?"
 
 #. TRANSLATORS: Message shown in the log after repairing
@@ -3000,7 +3000,7 @@ msgid ""
 "The command 'swapon -s' failed, so falling back to /proc/swaps for swap "
 "information."
 msgstr ""
-"Taladna 'swapon -s' ur teddi ara; ihi, BleachBit ad d-yawi talɣut ɣef "
+"Taladna 'swapon -s' ur teddi ara; ihi, Flushr ad d-yawi talɣut ɣef "
 "tallunt n usemselsi seg /proc/swaps."
 
 #: ../bleachbit/Memory.py
@@ -3184,11 +3184,11 @@ msgstr "Isem n ufaylu"
 #. URL unchanged.
 #: ../bleachbit/SystemInformation.py
 msgid ""
-"This version of BleachBit is more than a year old. We regularly release "
+"This version of Flushr is more than a year old. We regularly release "
 "improvements and bug fixes. You can check for a newer version at https://"
 "www.bleachbit.org."
 msgstr ""
-"Iɛedda ugar n useggas seg wasmi d-yeffeɣ lqem-a n BleachBit. Nessuffuɣ-d s "
+"Iɛedda ugar n useggas seg wasmi d-yeffeɣ lqem-a n Flushr. Nessuffuɣ-d s "
 "wudem awalan isnerniyen d yiseɣtiyen n tuccḍiwin. Tzemreḍ ad tesneqdeḍ ma "
 "yella lqem amaynut ugar deg https://www.bleachbit.org."
 
@@ -3221,8 +3221,8 @@ msgstr "Yettwasider ufaylu winapp2.ini amaynut."
 
 #. TRANSLATORS: Title of the software update dialog.
 #: ../bleachbit/Update.py
-msgid "Update BleachBit"
-msgstr "Mucceḍ BleachBit"
+msgid "Update Flushr"
+msgstr "Mucceḍ Flushr"
 
 #. TRANSLATORS: Message in the software update dialog.
 #: ../bleachbit/Update.py
@@ -3435,11 +3435,11 @@ msgstr ""
 msgid ""
 "If the application is force closed before the process is complete, large "
 "files may remain on the disk, and they may use all available space. To "
-"remove them, start BleachBit again."
+"remove them, start Flushr again."
 msgstr ""
 "Ma yettwamdel usnas s tmara uqbel ad ifukk ukala, zemren ad qqimen yifuyla "
 "imeqqranen deg uḍebsi u ad ṭṭfen akk tallunt yellan. Akken ad ten-tekkseḍ, "
-"ales asenker n BleachBit."
+"ales asenker n Flushr."
 
 #. TRANSLATORS: %s is replaced with Firefox, System, etc.
 #: ../bleachbit/Worker.py

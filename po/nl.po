@@ -2083,13 +2083,13 @@ msgstr "Verwijderdering bevestigen"
 #. chooses to shred settings and quit.
 #: ../bleachbit/GuiBasic.py
 msgid ""
-"This function deletes all BleachBit settings and then quits the application. "
-"Use this to hide your use of BleachBit or to reset its settings. The next "
-"time you start BleachBit, the settings will initialize to default values."
+"This function deletes all Flushr settings and then quits the application. "
+"Use this to hide your use of Flushr or to reset its settings. The next "
+"time you start Flushr, the settings will initialize to default values."
 msgstr ""
-"Deze optie verwijdert alle BleachBit-instellingen en sluit het programma af. "
-"Gebruik dit om uw gebruik van BleachBit te verbergen of om de instellingen "
-"te herstellen. De volgende keer dat u BleachBit start, worden de "
+"Deze optie verwijdert alle Flushr-instellingen en sluit het programma af. "
+"Gebruik dit om uw gebruik van Flushr te verbergen of om de instellingen "
+"te herstellen. De volgende keer dat u Flushr start, worden de "
 "standaardinstellingen gebruikt."
 
 #. TRANSLATORS: This message appears in a dialog window when the user
@@ -2405,8 +2405,8 @@ msgstr "Expertmodus"
 #. TRANSLATORS: Notice shown in an infobar after changing a preference
 #. that requires starting the application to be effective.
 #: ../bleachbit/GuiPreferences.py
-msgid "Restart BleachBit for full effect."
-msgstr "Start BleachBit opnieuw op voor volledig effect."
+msgid "Restart Flushr for full effect."
+msgstr "Start Flushr opnieuw op voor volledig effect."
 
 #. TRANSLATORS: Title for the preferences dialog
 #. TRANSLATORS: This menu item opens a dialog where the user can
@@ -2504,7 +2504,7 @@ msgstr "Bestandsinhoud overschrijven om herstel te voorkomen"
 #. TRANSLATORS: Tooltip for the shred checkbox in the preferences dialog.
 #: ../bleachbit/GuiPreferences.py
 msgid ""
-"Overwriting is ineffective on some file systems and with certain BleachBit "
+"Overwriting is ineffective on some file systems and with certain Flushr "
 "operations.  Overwriting is significantly slower."
 msgstr ""
 "Overschrijven is niet effectief op sommige bestandssystemen en i.c.m. "
@@ -2628,8 +2628,8 @@ msgstr "Verwijderen"
 
 #. TRANSLATORS: Section title on the preferences languages page.
 #: ../bleachbit/GuiPreferences.py
-msgid "BleachBit interface language"
-msgstr "BleachBit interfacetaal"
+msgid "Flushr interface language"
+msgstr "Flushr interfacetaal"
 
 #. TRANSLATORS: Section title on the preferences languages page.
 #: ../bleachbit/GuiPreferences.py
@@ -2788,21 +2788,21 @@ msgstr "Open het programmamenu door op het logo op de titelbalk te klikken."
 #. It means, for example, that cleaning a browser will clean root's browser data.
 #: ../bleachbit/GuiStartup.py
 msgid ""
-"You are running BleachBit with administrative privileges for cleaning shared "
+"You are running Flushr with administrative privileges for cleaning shared "
 "parts of the system, and references to the user profile folder will clean "
 "only the root account."
 msgstr ""
-"U gebruikt BleachBit met een beheerderswachtwoord voor het opschonen van "
+"U gebruikt Flushr met een beheerderswachtwoord voor het opschonen van "
 "gedeelde gedeelten van het systeem. Verwijzingen naar de "
 "gebruikersprofielmap zijn alleen van toepassing op het rootaccount."
 
 #. TRANSLATORS: Warning shown on startup on Windows.
 #: ../bleachbit/GuiStartup.py
 msgid ""
-"Run BleachBit with administrator privileges to improve the accuracy of "
+"Run Flushr with administrator privileges to improve the accuracy of "
 "overwriting the contents of files."
 msgstr ""
-"Voer BleachBit uit met beheerdersrechten om de nauwkeurigheid van het "
+"Voer Flushr uit met beheerdersrechten om de nauwkeurigheid van het "
 "overschrijven van de inhoud van bestanden te verbeteren."
 
 #. TRANSLATORS: Warning shown on startup on Windows when elevated
@@ -2812,11 +2812,11 @@ msgstr ""
 msgid ""
 "You elevated privileges using a different account to clean shared parts of "
 "the system. User-specific paths will refer to the administrator account, so "
-"to clean your profile, run BleachBit again as a standard user."
+"to clean your profile, run Flushr again as a standard user."
 msgstr ""
 "U verhoogde rechten met behulp van een ander account om gedeelde delen van "
 "het systeem schoon te maken. Gebruikersspecifieke paden verwijzen naar het "
-"beheerdersaccount, dus om uw profiel op te schonen, moet u BleachBit opnieuw "
+"beheerdersaccount, dus om uw profiel op te schonen, moet u Flushr opnieuw "
 "starten als standaardgebruiker."
 
 #. TRANSLATORS: Warning shown on startup on Windows when running
@@ -2838,19 +2838,19 @@ msgstr ""
 #. features and settings: match Apple's localization.
 #: ../bleachbit/GuiStartup.py
 msgid ""
-"BleachBit may not have Full Disk Access. Without it, macOS blocks access to "
+"Flushr may not have Full Disk Access. Without it, macOS blocks access to "
 "some files, and some cleaners will not work.\n"
 "\n"
 "To fix this, open System Settings > Privacy & Security > Full Disk Access, "
-"turn on BleachBit, and then restart BleachBit."
+"turn on Flushr, and then restart Flushr."
 msgstr ""
-"BleachBit heeft mogelijk geen volledige schijftoegang. Zonder dit blokkeert "
+"Flushr heeft mogelijk geen volledige schijftoegang. Zonder dit blokkeert "
 "macOS de toegang tot sommige bestanden en sommige cleaners zullen niet "
 "werken.\n"
 "\n"
 "Om dit op te lossen, opent u Systeeminstellingen > Privacy en beveiliging > "
-"Volledige toegang tot de schijf, schakelt u BleachBit in en start u "
-"vervolgens BleachBit opnieuw op."
+"Volledige toegang tot de schijf, schakelt u Flushr in en start u "
+"vervolgens Flushr opnieuw op."
 
 #. TRANSLATORS: Column header indicating whether the cleaner is active/enabled.
 #. Used in the tree view on the main screen.
@@ -2977,8 +2977,8 @@ msgstr "Bijwerken"
 #. TRANSLATORS: Tooltip for the update button in the headerbar.
 #. 'Update' is a verb.
 #: ../bleachbit/GuiWindow.py
-msgid "Update BleachBit to the latest version"
-msgstr "Update BleachBit naar de recentste versie"
+msgid "Update Flushr to the latest version"
+msgstr "Update Flushr naar de recentste versie"
 
 #. TRANSLATORS: Hint shown when starting in fullscreen mode.
 #: ../bleachbit/GuiWindow.py
@@ -2989,10 +2989,10 @@ msgstr "Druk op F11 om Volledig scherm te beëindigen."
 #. from an interrupted disk wipe operation are detected.
 #: ../bleachbit/GuiWindow.py
 msgid ""
-"BleachBit detected leftover files from an interrupted disk wipe operation. "
+"Flushr detected leftover files from an interrupted disk wipe operation. "
 "Would you like to preview them with an option to delete them?"
 msgstr ""
-"BleachBit detecteerde overgebleven bestanden van een onderbroken wissen van "
+"Flushr detecteerde overgebleven bestanden van een onderbroken wissen van "
 "de schijf. Wilt u een voorbeeld ervan bekijken met de optie om ze te "
 "verwijderen?"
 
@@ -3002,10 +3002,10 @@ msgstr ""
 #: ../bleachbit/GuiWindow.py
 #, python-format
 msgid ""
-"BleachBit detected a permissions issue with its configuration folder (%s). "
+"Flushr detected a permissions issue with its configuration folder (%s). "
 "Would you like to repair it?"
 msgstr ""
-"BleachBit heeft een machtigingsprobleem gedetecteerd met zijn "
+"Flushr heeft een machtigingsprobleem gedetecteerd met zijn "
 "configuratiemap (%s). Wilt u het repareren?"
 
 #. TRANSLATORS: Message shown in the log after repairing
@@ -3220,11 +3220,11 @@ msgstr "Bestandsnaam"
 #. URL unchanged.
 #: ../bleachbit/SystemInformation.py
 msgid ""
-"This version of BleachBit is more than a year old. We regularly release "
+"This version of Flushr is more than a year old. We regularly release "
 "improvements and bug fixes. You can check for a newer version at https://"
 "www.bleachbit.org."
 msgstr ""
-"Deze versie van BleachBit is meer dan een jaar oud. We brengen regelmatig "
+"Deze versie van Flushr is meer dan een jaar oud. We brengen regelmatig "
 "verbeteringen en bugfixes uit. U kunt controleren op een nieuwere versie op "
 "https://www.bleachbit.org."
 
@@ -3258,8 +3258,8 @@ msgstr "Er is een nieuwe winapp2.ini opgehaald."
 
 #. TRANSLATORS: Title of the software update dialog.
 #: ../bleachbit/Update.py
-msgid "Update BleachBit"
-msgstr "BleachBit bijwerken"
+msgid "Update Flushr"
+msgstr "Flushr bijwerken"
 
 #. TRANSLATORS: Message in the software update dialog.
 #: ../bleachbit/Update.py
@@ -3473,11 +3473,11 @@ msgstr ""
 msgid ""
 "If the application is force closed before the process is complete, large "
 "files may remain on the disk, and they may use all available space. To "
-"remove them, start BleachBit again."
+"remove them, start Flushr again."
 msgstr ""
 "Als de applicatie geforceerd wordt gesloten voordat het proces is voltooid, "
 "kunnen er grote bestanden op de schijf blijven staan en kunnen ze alle "
-"beschikbare ruimte gebruiken. Om ze te verwijderen, start BleachBit opnieuw."
+"beschikbare ruimte gebruiken. Om ze te verwijderen, start Flushr opnieuw."
 
 #. TRANSLATORS: %s is replaced with Firefox, System, etc.
 #: ../bleachbit/Worker.py

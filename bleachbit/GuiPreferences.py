@@ -61,7 +61,7 @@ EXPERT_MODE_MSG = _('Expert mode')
 
 # TRANSLATORS: Notice shown in an infobar after changing a preference
 # that requires starting the application to be effective.
-RESTART_APP_MSG = _("Restart BleachBit for full effect.")
+RESTART_APP_MSG = _("Restart Flushr for full effect.")
 
 
 class PreferencesDialog(InfoBarMixin):
@@ -409,7 +409,7 @@ class PreferencesDialog(InfoBarMixin):
             'shred',
             vbox=vbox,
             # TRANSLATORS: Tooltip for the shred checkbox in the preferences dialog.
-            tooltip=_("Overwriting is ineffective on some file systems and with certain BleachBit operations.  Overwriting is significantly slower."))
+            tooltip=_("Overwriting is ineffective on some file systems and with certain Flushr operations.  Overwriting is significantly slower."))
 
         self._create_checkbox(
             # TRANSLATORS: Checkbox label in the preferences dialog.
@@ -680,7 +680,7 @@ class PreferencesDialog(InfoBarMixin):
         ui_language_box = self.__create_section(
             vbox,
             # TRANSLATORS: Section title on the preferences languages page.
-            _("BleachBit interface language"))
+            _("Flushr interface language"))
 
         try:
             supported_langs = get_supported_language_code_name_dict()

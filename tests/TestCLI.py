@@ -440,7 +440,7 @@ class CLITestCase(common.BleachbitTestCase):
 
         tests = [
             [['--help'], 'Usage: ', False, None],
-            [['--version'], 'BleachBit version', True, None],
+            [['--version'], 'Flushr version', True, None],
             [['--sysinfo'], 'sys.version', False, None]
         ]
         if IS_POSIX:
@@ -479,7 +479,7 @@ class CLITestCase(common.BleachbitTestCase):
                 with self.assertRaises(SystemExit) as cm:
                     process_cmd_line()
                 self.assertEqual(cm.exception.code, 0)
-            self.assertIn('BleachBit version', mock_stdout.getvalue())
+            self.assertIn('Flushr version', mock_stdout.getvalue())
 
     def test_process_cmd_line_list_cleaners(self):
         """Unit test for process_cmd_line() with --list-cleaners"""
@@ -740,4 +740,4 @@ class CLITestCase(common.BleachbitTestCase):
         self.assertEqual(rc, 0)
         # Is the application still running?
         opened_windows_titles = common.get_opened_windows_titles()
-        self.assertNotIn('BleachBit', opened_windows_titles)
+        self.assertNotIn('Flushr', opened_windows_titles)

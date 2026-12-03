@@ -134,9 +134,9 @@ def delete_confirmation_dialog(parent, mention_preview, shred_settings=False):
     if shred_settings:
         # TRANSLATORS: This message appears in a dialog window when the user
         # chooses to shred settings and quit.
-        notice_text = _("This function deletes all BleachBit settings and then quits the "
-                        "application. Use this to hide your use of BleachBit or to reset its "
-                        "settings. The next time you start BleachBit, the settings will "
+        notice_text = _("This function deletes all Flushr settings and then quits the "
+                        "application. Use this to hide your use of Flushr or to reset its "
+                        "settings. The next time you start Flushr, the settings will "
                         "initialize to default values.")
         notice = Gtk.Label(label=notice_text)
         notice.set_line_wrap(True)

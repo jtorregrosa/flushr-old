@@ -1246,7 +1246,7 @@ class GUI(InfoBarMixin, Gtk.ApplicationWindow):
         self.update_button.set_tooltip_text(
             # TRANSLATORS: Tooltip for the update button in the headerbar.
             # 'Update' is a verb.
-            _('Update BleachBit to the latest version'))
+            _('Update Flushr to the latest version'))
 
         # Add CSS to animate the update button.
         css_provider = Gtk.CssProvider()
@@ -1569,7 +1569,7 @@ class GUI(InfoBarMixin, Gtk.ApplicationWindow):
 
         # TRANSLATORS: This message is shown when orphaned temporary files
         # from an interrupted disk wipe operation are detected.
-        msg = _("BleachBit detected leftover files from an interrupted "
+        msg = _("Flushr detected leftover files from an interrupted "
                 "disk wipe operation. Would you like to preview them with an option to delete them?")
 
         # TRANSLATORS: Title of confirmation dialog for deleting orphaned wipe files.
@@ -1612,7 +1612,7 @@ class GUI(InfoBarMixin, Gtk.ApplicationWindow):
         # TRANSLATORS: This message is shown on Windows when the configuration
         # folder (%APPDATA%\BleachBit) has broken file permissions that prevent
         # non-administrator processes from accessing it. %s is the folder path.
-        msg = _("BleachBit detected a permissions issue with its configuration "
+        msg = _("Flushr detected a permissions issue with its configuration "
                 "folder (%s). Would you like to repair it?") % bleachbit.options_dir
 
         # TRANSLATORS: Title of confirmation dialog for repairing folder permissions.

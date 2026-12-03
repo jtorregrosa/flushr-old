@@ -213,7 +213,7 @@ def get_outdated_build_notice():
     # a year old and a newer version may exist. The application still
     # works; this only suggests checking for a newer version. Keep the
     # URL unchanged.
-    return _('This version of BleachBit is more than a year old. '
+    return _('This version of Flushr is more than a year old. '
              'We regularly release improvements and bug fixes. '
              'You can check for a newer version at https://www.bleachbit.org.')
 

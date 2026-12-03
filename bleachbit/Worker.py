@@ -248,7 +248,7 @@ class Worker:
                 # empty space.
                 _('If the application is force closed before the process is complete, '
                   'large files may remain on the disk, and they may use all available space. '
-                  'To remove them, start BleachBit again.'))
+                  'To remove them, start Flushr again.'))
             self.ui.append_text('\n')
         elif 'memory' == option_id:
             msg = _("Please wait.  Cleaning %s.") % _("Memory")

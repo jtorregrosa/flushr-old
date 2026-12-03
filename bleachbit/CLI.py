@@ -418,7 +418,7 @@ def process_cmd_line():
         logger.info(SystemInformation.get_system_information())
     if options.version:
         version_message = f"""
-BleachBit version {APP_VERSION}
+Flushr version {APP_VERSION}
 Copyright (C) 2008-2026 Andrew Ziem.  All rights reserved.
 License GPLv3+: GNU GPL version 3 or later <https://www.gnu.org/licenses/gpl-3.0.html>.
 This is free software: you are free to change and redistribute it.
