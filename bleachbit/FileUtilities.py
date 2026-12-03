@@ -390,15 +390,21 @@ _SI_PREFIXES = ('', 'k', 'M', 'G', 'T', 'P')
 _IEC_PREFIXES = ('', 'Ki', 'Mi', 'Gi', 'Ti', 'Pi')
 
 
-def bytes_to_human(bytes_i):
-    # type: (int) -> str
-    """Display a file size in human terms (megabytes, etc.) using preferred standard (SI or IEC)"""
+def bytes_to_human(bytes_i, iec=None):
+    # type: (int, bool | None) -> str
+    """Display a file size in human terms (megabytes, etc.) using preferred standard (SI or IEC)
+
+    iec overrides the units_iec option, so a caller formatting many sizes
+    can read the option once.
+    """
 
     if bytes_i < 0:
-        return '-' + bytes_to_human(-bytes_i)
+        return '-' + bytes_to_human(-bytes_i, iec)
 
-    from bleachbit.Options import options
-    if options.get('units_iec'):
+    if iec is None:
+        from bleachbit.Options import options
+        iec = options.get('units_iec')
+    if iec:
         prefixes = _IEC_PREFIXES
         base = 1024.0
     else:
@@ -1725,6 +1731,10 @@ _WINDIR_TEMP = os.path.expandvars(r'%windir%\temp').lower()
 
 def _windows_preserved_temp_dir(path):
     """Return whether this Windows path is a temp directory root to keep."""
+    # Every match ends in a "temp" component, so skip the normalization
+    # for the many paths that cannot match
+    if 'temp' not in path.lower():
+        return False
     path = extended_path_undo(os.path.normpath(path)).lower()
     parts = path.split(os.sep)
 

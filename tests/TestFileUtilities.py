@@ -301,6 +301,13 @@ class FileUtilitiesTestCase(common.BleachbitTestCase, WindowsLinksMixIn):
                              f"bytes_to_human({test[0]}) SI = {si}"
                              f" but expected {test[1]}")
 
+        # The iec argument wins over the option, which it leaves unread
+        with unittest.mock.patch.object(options, 'get') as mock_get:
+            for test in tests:
+                self.assertEqual(test[2], bytes_to_human(test[0], iec=True))
+                self.assertEqual(test[1], bytes_to_human(test[0], iec=False))
+            mock_get.assert_not_called()
+
     def test_bytes_to_human_roundtrip(self):
         """Test roundtrip conversion of bytes_to_human()
 

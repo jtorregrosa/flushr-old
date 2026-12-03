@@ -74,6 +74,9 @@ class Worker:
         self.total_errors = 0
         self.total_special = 0  # special operations
         self.yield_time = None
+        from bleachbit.Options import options
+        # read once: execute() formats a size for every file
+        self.units_iec = options.get('units_iec')
         self.is_aborted = False
         if not self.operations:
             raise RuntimeError("No work to do")
@@ -159,7 +162,8 @@ class Worker:
             if ret is None:
                 return
             if isinstance(ret['size'], int):
-                size = FileUtilities.bytes_to_human(ret['size'])
+                size = FileUtilities.bytes_to_human(
+                    ret['size'], self.units_iec)
                 self.size += ret['size']
                 self.total_bytes += ret['size']
             else:
