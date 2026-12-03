@@ -231,8 +231,7 @@ class WindowsLinksMixIn():
         result = kernel32.CreateSymbolicLinkW(
             linkname, target, 1)  # SYMBOLIC_LINK_FLAG_DIRECTORY
         if result == 0:
-            err = ctypes.GetLastError()
-            raise OSError(err, ctypes.FormatError(err))
+            self._symlink_failed()
         self.assertExists(linkname)
         link_path = Path(linkname)
         self.assertTrue(link_path.is_symlink())
@@ -240,6 +239,13 @@ class WindowsLinksMixIn():
         # pylint: disable-next=possibly-used-before-assignment
         self.assertFalse(Windows.is_junction(linkname))
         self.assertFalse(FileUtilities.is_normal_directory(linkname))
+
+    def _symlink_failed(self):
+        """Skip when the user may not create symlinks, else raise the error"""
+        err = ctypes.GetLastError()
+        if err == 1314:  # ERROR_PRIVILEGE_NOT_HELD: not admin, no Developer Mode
+            self.skipTest('creating a symlink needs admin or Developer Mode')
+        raise OSError(err, ctypes.FormatError(err))
 
     def _create_win_file_symlink(self, target, linkname):
         """Create a file symlink"""
@@ -265,8 +271,7 @@ class WindowsLinksMixIn():
         result = kernel32.CreateSymbolicLinkW(
             linkname, target, 0)  # SYMBOLIC_LINK_FLAG_FILE
         if result == 0:
-            err = ctypes.GetLastError()
-            raise OSError(err, ctypes.FormatError(err))
+            self._symlink_failed()
         self.assertExists(linkname)
         link_path = Path(linkname)
         self.assertTrue(link_path.is_symlink())
