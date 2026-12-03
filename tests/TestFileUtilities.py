@@ -2131,6 +2131,23 @@ State=AAAA/wA...
             self.assertEqual(result, FilesystemInfo("unknown", "none", False))
             self.assertIn('psutil', cm.output[0])
 
+    def test_children_in_directory_scan_size_matches_getsize(self):
+        """On Windows every scanned path, directories too, carries its size
+
+        Without it, Delete calls getsize() for each directory, one
+        FindFilesW per directory.
+        """
+        if not IS_WINDOWS:
+            self.skipTest('scan_size is Windows-only')
+        dirname = self.mkdtemp(prefix='bleachbit-test-scan-size')
+        os.mkdir(os.path.join(dirname, 'sub'))
+        self.write_file(os.path.join(dirname, 'sub', 'file'), b'abc' * 1000)
+        children = list(children_in_directory(dirname, True))
+        self.assertEqual(len(children), 2)
+        for child in children:
+            with self.subTest(child=child):
+                self.assertEqual(child.scan_size, getsize(child))
+
     def test_getsize(self):
         """Unit test for method getsize()"""
         dirname = self.mkdtemp(prefix='bleachbit-test-getsize')

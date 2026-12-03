@@ -433,7 +433,7 @@ def _is_junction_entry(entry):
 
 
 class ScannedPath(str):
-    """A file path from a directory scan, with the size the scan read
+    """A path from a directory scan, with the size the scan read
 
     On Windows the size comes with the directory entry, the same data
     getsize() reads with FindFilesW. Building a new path from it gives a
@@ -441,7 +441,7 @@ class ScannedPath(str):
     """
 
 
-def _scanned_file_path(entry):
+def _scanned_path(entry):
     """Return the path of a scandir entry, with its size on Windows"""
     if not IS_WINDOWS:
         return entry.path
@@ -518,7 +518,7 @@ def _scan_children(top, list_directories, pending_dirs, same_device=False):
                         if same_device and entry.path in mounts:
                             continue
                         # regular file, symlink to a file, or broken link
-                        yield _scanned_file_path(entry)
+                        yield _scanned_path(entry)
                         continue
                     try:
                         # is_junction_entry() is Windows-only and never reached on
@@ -536,7 +536,7 @@ def _scan_children(top, list_directories, pending_dirs, same_device=False):
                             continue
                         is_link = not stat.S_ISDIR(st.st_mode)
                     if list_directories:
-                        pending_dirs.append(entry.path)
+                        pending_dirs.append(_scanned_path(entry))
                     if not is_link:
                         subdirs.append(entry.path)
         except OSError:
