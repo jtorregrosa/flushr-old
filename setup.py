@@ -36,7 +36,7 @@ def run_setup(args=None):
           author="Andrew Ziem",
           author_email="andrew@bleachbit.org",
           url=bleachbit.APP_URL,
-          download_url="https://www.bleachbit.org/download",
+          download_url="https://github.com/jtorregrosa/flushr/releases",
           classifiers=[
               'Development Status :: 5 - Production/Stable',
               'Programming Language :: Python',

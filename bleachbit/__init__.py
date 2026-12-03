@@ -18,7 +18,7 @@ from bleachbit import Log
 
 APP_VERSION = "6.0.7"
 APP_NAME = "Flushr"
-APP_URL = "https://www.bleachbit.org"
+APP_URL = "https://github.com/jtorregrosa/flushr"
 APP_COPYRIGHT = "Copyright (C) 2008-2026 Andrew Ziem"
 
 socket_timeout = 10
