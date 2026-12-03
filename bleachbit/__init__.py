@@ -9,6 +9,7 @@ Code that is commonly shared throughout BleachBit
 """
 
 import atexit
+import functools
 import os
 import re
 import sys
@@ -201,6 +202,20 @@ for lf in license_filenames:
         break
 
 
+@functools.lru_cache(maxsize=None)
+def _fallback_home_dir():
+    """Create the home used when there is neither HOME nor a passwd entry.
+
+    A new private directory, not a fixed path in the shared temporary
+    directory, where another user could plant the settings and personal
+    cleaners. Cached so every caller in the process gets the same one.
+    """
+    import tempfile
+    home = tempfile.mkdtemp(prefix='flushr-home-')
+    logger.warning('HOME not set and no passwd entry; using %s', home)
+    return home
+
+
 def _home_dir():
     """Return home directory with fallback for missing HOME and passwd entry."""
     home = os.getenv('HOME')
@@ -210,7 +225,7 @@ def _home_dir():
     home = os.path.expanduser('~')
     if home != '~':
         return home
-    return '/tmp'
+    return _fallback_home_dir()
 
 
 # configuration

@@ -63,6 +63,27 @@ class InitTestCase(common.BleachbitTestCase):
                 self.assertTrue(os.path.samefile(
                     test_output, os.path.expanduser(test_input)))
 
+    def test_home_dir_fallback_is_private(self):
+        """Without HOME or passwd entry, the home is a new private directory
+
+        A fixed path in the shared temporary directory would let another
+        user plant the settings and personal cleaners.
+        """
+        bleachbit._fallback_home_dir.cache_clear()
+        self.addCleanup(bleachbit._fallback_home_dir.cache_clear)
+        with mock.patch.dict(os.environ), \
+                mock.patch('os.path.expanduser', return_value='~'):
+            os.environ.pop('HOME', None)
+            home = bleachbit._home_dir()
+            self.addCleanup(shutil.rmtree, home, True)
+            self.assertNotEqual(home, '/tmp')
+            self.assertTrue(os.path.isdir(home))
+            self.assertEqual(bleachbit._home_dir(), home)
+            if IS_POSIX:
+                st = os.stat(home)
+                self.assertEqual(st.st_uid, os.getuid())
+                self.assertEqual(st.st_mode & 0o777, 0o700)
+
     def test_seconds_since_process_start(self):
         """Process age is known on Windows and Linux and is a small number"""
         seconds = bleachbit._seconds_since_process_start()
