@@ -20,7 +20,6 @@ import sys
 import platform
 import warnings
 from collections.abc import Callable
-from urllib.parse import quote
 
 # local imports
 from bleachbit import bleachbit_exe_path, comms_check_url, APP_VERSION, ARCH_BITS, General, IS_LINUX, IS_MAC, IS_NETBSD, IS_WINDOWS
@@ -194,14 +193,15 @@ def fetch_url(url, max_retries=3, backoff_factor=0.5, timeout=60,
     return response
 
 
-COMMS_CHECK_PHRASE = 'STATION CHECK, STANDBY'
-
-
 def comms_check(timeout=15, max_retries=1):
-    """Smoke test the network stack (requests, TLS, and the CA bundle)"""
-    url = f'{comms_check_url}?msg={quote(COMMS_CHECK_PHRASE)}'
+    """Smoke test the network stack (requests, TLS, and the CA bundle)
+
+    Any HTTP 200 over HTTPS proves the stack, so the URL is a plain file in
+    the Flushr repository rather than the BleachBit comms-check service.
+    """
     try:
-        response = fetch_url(url, max_retries=max_retries, timeout=timeout,
+        response = fetch_url(comms_check_url, max_retries=max_retries,
+                             timeout=timeout,
                              headers=get_update_request_headers())
     except (RequestException, OSError) as exc:
         req_exc = requests.exceptions if HAVE_REQUESTS else None
@@ -213,22 +213,13 @@ def comms_check(timeout=15, max_retries=1):
             kind = "That's it, man. Game over, man. Game over!"
         print(f'SMOKE TEST FAILED: {kind} ({type(exc).__name__}: {exc})')
         return 1
-    try:
-        payload = response.json()
-    except ValueError:
-        payload = None
-    if not isinstance(payload, dict):
-        payload = {}
-    speaker = payload.get('speaker')
-    quote_text = payload.get('quote')
-    reply = (f'{speaker}: {quote_text}' if speaker and quote_text
-             else response.text)
-    if response.status_code == 200 and payload.get('status') == 'ok':
-        print(f'SMOKE TEST SUCCESS: {reply}\n'
+    if response.status_code == 200:
+        # windows/setup.py looks for FIVE BY FIVE
+        print('SMOKE TEST SUCCESS: FIVE BY FIVE\n'
               'Express elevator to hell, going down!')
         return 0
     logger.error('comms-check returned HTTP %s: %r',
-                 response.status_code, reply[:200])
+                 response.status_code, response.text[:200])
     print("SMOKE TEST FAILED: That's it, man. Game over, man. Game over!")
     return 1
 

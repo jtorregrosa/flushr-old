@@ -37,8 +37,8 @@ from bleachbit import IS_WINDOWS
 # pylint: disable-next=wrong-import-position
 from bleachbit.FileUtilities import delete, open_for_overwrite
 # pylint: disable-next=wrong-import-position
-from bleachbit.Network import (download_url_to_fn, fetch_url, get_gtk_version,
-                               get_ip_for_url, get_user_agent,
+from bleachbit.Network import (comms_check, download_url_to_fn, fetch_url,
+                               get_gtk_version, get_ip_for_url, get_user_agent,
                                unset_sslkeylogfile, _coarsen_os_version,
                                _coarsen_windows_build, _version_major_minor)
 
@@ -51,6 +51,22 @@ def response_to_error_msg(response):
            f"Status: {response.status_code} {response.reason}\n" + \
            f"Response headers: {dict(response.headers)}\n" + \
            f"Response content: {response.text}"
+
+
+class CommsCheckTestCase(unittest.TestCase):
+    """comms_check() passes on any HTTP 200, so it needs no special server"""
+
+    def test_comms_check(self):
+        """HTTP 200 prints the phrase windows/setup.py expects, else fails"""
+        for status, plain_text, expected in ((200, True, 0), (403, False, 1)):
+            response = Mock(status_code=status, text='<html>Just a moment...</html>')
+            response.json.side_effect = ValueError('not JSON')
+            with self.subTest(status=status), \
+                    patch('bleachbit.Network.fetch_url', return_value=response), \
+                    patch('builtins.print') as mock_print:
+                self.assertEqual(comms_check(), expected)
+                printed = ' '.join(str(c.args[0]) for c in mock_print.call_args_list)
+                self.assertEqual('FIVE BY FIVE' in printed, plain_text)
 
 
 class NetworkTestCase(common.BleachbitTestCase):

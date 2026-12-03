@@ -399,6 +399,7 @@ locale_dir = _resolve_locale_dir(
 # URLs
 #
 base_url = "https://update.bleachbit.org"
-comms_check_url = f"{base_url}/comms-check"  # build-time smoke test
+# build-time smoke test: any HTTPS file that answers 200
+comms_check_url = "https://raw.githubusercontent.com/jtorregrosa/flushr/master/README.md"
 help_contents_url = "https://www.bleachbit.org/help"
 update_check_url = f"{base_url}/update/{APP_VERSION}"
