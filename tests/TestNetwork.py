@@ -58,15 +58,15 @@ class CommsCheckTestCase(unittest.TestCase):
 
     def test_comms_check(self):
         """HTTP 200 prints the phrase windows/setup.py expects, else fails"""
-        for status, plain_text, expected in ((200, True, 0), (403, False, 1)):
-            response = Mock(status_code=status, text='<html>Just a moment...</html>')
-            response.json.side_effect = ValueError('not JSON')
+        for status, passed in ((200, True), (403, False)):
+            response = Mock(status_code=status, text='<html>not JSON</html>')
             with self.subTest(status=status), \
                     patch('bleachbit.Network.fetch_url', return_value=response), \
                     patch('builtins.print') as mock_print:
-                self.assertEqual(comms_check(), expected)
-                printed = ' '.join(str(c.args[0]) for c in mock_print.call_args_list)
-                self.assertEqual('FIVE BY FIVE' in printed, plain_text)
+                self.assertEqual(comms_check(), 0 if passed else 1)
+                printed = ' '.join(str(c.args[0])
+                                   for c in mock_print.call_args_list)
+                self.assertEqual('FIVE BY FIVE' in printed, passed)
 
 
 class NetworkTestCase(common.BleachbitTestCase):

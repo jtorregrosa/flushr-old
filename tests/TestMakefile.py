@@ -100,7 +100,7 @@ class MakefileTestCase(common.BleachbitTestCase):
         make_exe = self.make_exe
         tar_exe = self.tar_exe
 
-        ver_name = 'bleachbit-' + APP_VERSION
+        ver_name = 'flushr-' + APP_VERSION
 
         # clean up from any previous test
         pkg_fn = os.path.join('dist', ver_name + '.tar.gz')

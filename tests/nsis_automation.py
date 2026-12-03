@@ -78,16 +78,16 @@ from PIL import ImageGrab
 from pywinauto import Desktop, findwindows
 
 RESULTS_DIR = Path(tempfile.gettempdir()) / "bleachbit_nsis_test"
-TITLE_RE = re.compile(r"(?i)bleachbit")
+TITLE_RE = re.compile(r"(?i)flushr")
 UNPACK_RE = re.compile(
     r"unpacking data:|verifying installer:|please wait while setup is loading",
     re.I)
-DEFAULT_INSTALL_DIR = Path(r"C:\Program Files (x86)\BleachBit")
+DEFAULT_INSTALL_DIR = Path(r"C:\Program Files (x86)\Flushr")
 PER_USER_INSTALL_DIR = (
     Path(os.environ.get("LOCALAPPDATA", r"C:\Users\Default\AppData\Local"))
-    / "BleachBit"
+    / "Flushr"
 )
-UNINST_KEY = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\BleachBit"
+UNINST_KEY = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Flushr"
 SHRED_KEY = r"Software\Classes\AllFilesystemObjects\shell\shred.flushr"
 APP_EXES = ("flushr.exe", "flushr_console.exe")
 
@@ -362,7 +362,7 @@ def _any_nsis_proc_running():
 
 
 # Name match safe to kill anywhere: only our own processes match.
-KILL_NAME_RE = re.compile(r"bleachbit", re.I)
+KILL_NAME_RE = re.compile(r"flushr", re.I)
 # Generic names shared with other installers: kill only when the image
 # lives in the install dir or %TEMP% (NSIS temp uninstaller stubs).
 GENERIC_NAME_RE = re.compile(
@@ -422,7 +422,7 @@ def preflight(exe_path, keep=None):
 
 
 class WizardDriver:
-    """Steps through any NSIS #32770 wizard whose title mentions BleachBit."""
+    """Steps through any NSIS #32770 wizard whose title mentions Flushr."""
 
     # The installer's fc-cache step can take ten minutes, as its text says
     def __init__(self, shots_dir, idle_timeout=660, first_timeout=120,
@@ -788,7 +788,7 @@ def safe_rmtree(path):
     The path may come from the registry, so never trust it blindly.
     """
     path = Path(path)
-    if path.name.lower() != "bleachbit" or len(path.parts) < 3:
+    if path.name.lower() != "flushr" or len(path.parts) < 3:
         log(f"  refusing to delete unexpected directory: {path}")
         return
     shutil.rmtree(path, ignore_errors=True)
@@ -873,7 +873,7 @@ def check(results, name, ok, detail=""):
 def force_english():
     """Set the language consumed by NSIS' language picker and uninstaller."""
     with winreg.CreateKeyEx(
-            winreg.HKEY_CURRENT_USER, r"Software\BleachBit", 0,
+            winreg.HKEY_CURRENT_USER, r"Software\Flushr", 0,
             winreg.KEY_SET_VALUE | winreg.KEY_WOW64_32KEY) as key:
         winreg.SetValueEx(key, "Installer Language", 0, winreg.REG_SZ, "1033")
 
@@ -1019,7 +1019,7 @@ def ensure_uninstalled():
             delete_reg_tree(_scope_root(scope), UNINST_KEY)
             delete_reg_tree(_scope_root(scope), SHRED_KEY)
             start_dir, desktop_dir = shortcut_dirs(scope)
-            shutil.rmtree(start_dir / "BleachBit", ignore_errors=True)
+            shutil.rmtree(start_dir / "Flushr", ignore_errors=True)
             (desktop_dir / "BleachBit.lnk").unlink(missing_ok=True)
 
 
@@ -1248,7 +1248,7 @@ def mode_upgrade_components(a):
           st["uninstall_sha"]
           and st["uninstall_sha"] != st_old["uninstall_sha"])
     check(results, "Start Menu shortcut preserved",
-          (start_dir / "BleachBit" / "BleachBit.lnk").exists())
+          (start_dir / "Flushr" / "Flushr.lnk").exists())
     check(results, "Desktop shortcut stayed unselected",
           not desktop_lnk.exists())
     check(results, "Translations stayed unselected",

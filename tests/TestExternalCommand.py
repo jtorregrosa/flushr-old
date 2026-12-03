@@ -23,7 +23,7 @@ from tests import common
 from tests.common import pytest
 
 import bleachbit
-from bleachbit import IS_WINDOWS
+from bleachbit import APP_NAME, IS_WINDOWS
 from bleachbit.GtkShim import is_gtk_available
 from bleachbit.Options import options
 
@@ -162,7 +162,7 @@ class ApplicationRunningTracker:
         if IS_WINDOWS and self.check_window_title:
             opened_windows_titles = common.get_opened_windows_titles()
             window_open = any(
-                'BleachBit' == window_title for window_title in opened_windows_titles)
+                APP_NAME == window_title for window_title in opened_windows_titles)
 
             for window_title in opened_windows_titles:
                 for candidate in self.candidate_search:
