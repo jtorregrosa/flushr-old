@@ -1189,11 +1189,11 @@ msgstr "選擇為哪些用戶移除 $(^NameDA)。"
 #: windows/NsisInclude/NsisMultiUserLang.nsh
 msgctxt "nsis:OLD_WINDOWS_WARNING"
 msgid ""
-"This version of BleachBit requires Windows 10 or later. To download a "
+"This version of Flushr requires Windows 10 or later. To download a "
 "compatible version for your system, click OK. To exit the installer, click "
 "Cancel."
 msgstr ""
-"此版本的 BleachBit 最低需求為 Windows 10。點選「確定」下載和您的系統相容的版"
+"此版本的 Flushr 最低需求為 Windows 10。點選「確定」下載和您的系統相容的版"
 "本。點選「取消」離開安裝程式。"
 
 #: windows/NsisInclude/NsisMultiUserLang.nsh

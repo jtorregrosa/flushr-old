@@ -1237,11 +1237,11 @@ msgstr "Fren iseqdacen i wumi ara tekkseḍ $(^NameDA)."
 #: windows/NsisInclude/NsisMultiUserLang.nsh
 msgctxt "nsis:OLD_WINDOWS_WARNING"
 msgid ""
-"This version of BleachBit requires Windows 10 or later. To download a "
+"This version of Flushr requires Windows 10 or later. To download a "
 "compatible version for your system, click OK. To exit the installer, click "
 "Cancel."
 msgstr ""
-"Lqem-a n BleachBit yesra Windows 10 neɣ lqem i t-id-yeḍfren. Akken ad d-"
+"Lqem-a n Flushr yesra Windows 10 neɣ lqem i t-id-yeḍfren. Akken ad d-"
 "tsidreḍ lqem yemṣadan d unagraw-ik·im, sit ɣef OK. Akken ad teffɣeḍ seg "
 "usebdad, sit ɣef Sefsex."
 

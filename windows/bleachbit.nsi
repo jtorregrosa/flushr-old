@@ -1,8 +1,8 @@
 ;  vim: ts=4:sw=4:expandtab
 ;
-;  BleachBit
+;  Flushr, a fork of BleachBit
 ;  Copyright (C) 2008-2025 Andrew Ziem
-;  https://www.bleachbit.org
+;  https://github.com/jtorregrosa/flushr
 ;
 ;  This program is free software: you can redistribute it and/or modify
 ;  it under the terms of the GNU General Public License as published by
@@ -60,8 +60,8 @@
 ;General
 
   ;Name and file
-  !define prodname "BleachBit"
-  !define COMPANY_NAME "BleachBit" ; # used by NsisMultiUser
+  !define prodname "Flushr"
+  !define COMPANY_NAME "Flushr" ; # used by NsisMultiUser
   !define PROG_AUTHOR "Andrew Ziem"
   !define PROG_COPYRIGHT "Andrew Ziem"
   BrandingText "${PROG_COPYRIGHT}"
@@ -137,7 +137,7 @@ Unicode true
   VIAddVersionKey /LANG=1033 "ProductName"     "${prodname}"
   VIAddVersionKey /LANG=1033 "ProductVersion"  "${File_VERSION}"
   VIAddVersionKey /LANG=1033 "Comments"        ""
-  VIAddVersionKey /LANG=1033 "CompanyName"     "BleachBit.org"
+  VIAddVersionKey /LANG=1033 "CompanyName"     "Flushr"
   VIAddVersionKey /LANG=1033 "LegalTrademarks" "${PROG_AUTHOR}"
   VIAddVersionKey /LANG=1033 "LegalCopyright"  "${PROG_COPYRIGHT}"
   VIAddVersionKey /LANG=1033 "FileVersion"     "${File_VERSION}"
@@ -148,7 +148,7 @@ Unicode true
   VIAddVersionKey /LANG=0    "ProductName"     "${prodname}"
   VIAddVersionKey /LANG=0    "ProductVersion"  "${File_VERSION}"
   VIAddVersionKey /LANG=0    "Comments"        ""
-  VIAddVersionKey /LANG=0    "CompanyName"     "BleachBit.org"
+  VIAddVersionKey /LANG=0    "CompanyName"     "Flushr"
   VIAddVersionKey /LANG=0    "LegalTrademarks" "${PROG_AUTHOR}"
   VIAddVersionKey /LANG=0    "LegalCopyright"  "${PROG_COPYRIGHT}"
   VIAddVersionKey /LANG=0    "FileVersion"     "${File_VERSION}"
@@ -244,7 +244,7 @@ Caption "$(INSTALLER_CAPTION)"
 ;!define MUI_FINISHPAGE_LINK "Visit the ${prodname} web site."
 ;Later:
 !define MUI_FINISHPAGE_LINK "$(BLEACHBIT_MUI_FINISHPAGE_LINK)"
-!define MUI_FINISHPAGE_LINK_LOCATION "https://www.bleachbit.org"
+!define MUI_FINISHPAGE_LINK_LOCATION "https://github.com/jtorregrosa/flushr"
 ;Later:
 ;!define MUI_FINISHPAGE_LINK_LOCATION "${PRODURL}"
 !define MUI_FINISHPAGE_NOREBOOTSUPPORT
@@ -392,11 +392,11 @@ Section "$(SECTION_CORE_NAME)" SectionCore
     # register uninstaller in Add/Remove Programs
     !insertmacro MULTIUSER_RegistryAddInstallInfo ; add registry keys
     WriteRegStr SHCTX "${MULTIUSER_INSTALLMODE_UNINSTALL_REGISTRY_KEY_PATH}" \
-        "HelpLink" "https://www.bleachbit.org/help"
+        "HelpLink" "https://github.com/jtorregrosa/flushr/issues"
     WriteRegStr SHCTX "${MULTIUSER_INSTALLMODE_UNINSTALL_REGISTRY_KEY_PATH}" \
-        "URLInfoAbout" "https://www.bleachbit.org/"
+        "URLInfoAbout" "https://github.com/jtorregrosa/flushr"
     WriteRegStr SHCTX "${MULTIUSER_INSTALLMODE_UNINSTALL_REGISTRY_KEY_PATH}" \
-        "URLUpdateInfo" "https://www.bleachbit.org/download"
+        "URLUpdateInfo" "https://github.com/jtorregrosa/flushr/releases"
     WriteRegStr SHCTX "${MULTIUSER_INSTALLMODE_UNINSTALL_REGISTRY_KEY_PATH}" \
                  "DisplayName" "${prodname}"
 
@@ -430,7 +430,7 @@ SectionGroup /e "$(SECTION_SHORTCUTS_NAME)" SectionShortCuts
         IfErrors addDesktopShortcut doNotAddDesktopShortcut
         addDesktopShortcut:
         SetOutPath "$INSTDIR\" # this affects CreateShortCut's 'Start in' directory
-        CreateShortcut "$DESKTOP\BleachBit.lnk" "$INSTDIR\${prodname}.exe"
+        CreateShortcut "$DESKTOP\${prodname}.lnk" "$INSTDIR\${prodname}.exe"
         Call RefreshShellIcons
 
         doNotAddDesktopShortcut:
@@ -439,7 +439,7 @@ SectionGroup /e "$(SECTION_SHORTCUTS_NAME)" SectionShortCuts
 
     Section /o "$(SECTION_QUICK_LAUNCH_NAME)" SectionQuickLaunch
         SetOutPath "$INSTDIR\" # this affects CreateShortCut's 'Start in' directory
-        CreateShortcut "$QUICKLAUNCH\BleachBit.lnk" "$INSTDIR\${prodname}.exe"
+        CreateShortcut "$QUICKLAUNCH\${prodname}.lnk" "$INSTDIR\${prodname}.exe"
         Call RefreshShellIcons
     SectionEnd
 
@@ -458,8 +458,8 @@ SectionEnd
     ; Register Windows Explorer Shell Extension (Shredder)
     ; New keys under HKCR go to HKLM, which a per-user install cannot write
     WriteRegStr SHCTX "Software\Classes\${SHRED_REGEX_KEY}" "" '$(SHRED_SHELL_MENU)'
-    WriteRegStr SHCTX "Software\Classes\${SHRED_REGEX_KEY}" "Icon" "$INSTDIR\bleachbit.exe,0"
-    WriteRegStr SHCTX "Software\Classes\${SHRED_REGEX_KEY}\command" "" '"$INSTDIR\bleachbit.exe" --context-menu "%1"'
+    WriteRegStr SHCTX "Software\Classes\${SHRED_REGEX_KEY}" "Icon" "$INSTDIR\${prodname}.exe,0"
+    WriteRegStr SHCTX "Software\Classes\${SHRED_REGEX_KEY}\command" "" '"$INSTDIR\${prodname}.exe" --context-menu "%1"'
   SectionEnd
 !endif
 
@@ -621,8 +621,8 @@ Function ReadOldComponents
   ${EndIf}
   StrCpy $old_components_read 1
   !insertmacro SelectSectionIfExists ${SectionStart} "$SMPROGRAMS\${prodname}\${prodname}.lnk"
-  !insertmacro SelectSectionIfExists ${SectionDesktop} "$DESKTOP\BleachBit.lnk"
-  !insertmacro SelectSectionIfExists ${SectionQuickLaunch} "$QUICKLAUNCH\BleachBit.lnk"
+  !insertmacro SelectSectionIfExists ${SectionDesktop} "$DESKTOP\${prodname}.lnk"
+  !insertmacro SelectSectionIfExists ${SectionQuickLaunch} "$QUICKLAUNCH\${prodname}.lnk"
   !ifndef NoTranslations
     !insertmacro SelectSectionIfExists ${SectionTranslations} "$R1\share\locale\*.*"
   !endif
@@ -675,7 +675,7 @@ FunctionEnd
 UninstallText "$(UNINSTALL_TEXT)"
 
 Section "Uninstall" SectionUninstall
-    Delete $INSTDIR\bleachbit.exe.log
+    Delete $INSTDIR\${prodname}.exe.log
 
     !ifndef NoTranslations
       !include LocaleToUninstall.nsh
@@ -687,9 +687,9 @@ Section "Uninstall" SectionUninstall
     # delete normal shortcuts
     RMDir /r "$SMPROGRAMS\${prodname}"
     # delete any extra shortcuts
-    Delete "$DESKTOP\BleachBit.lnk"
-    Delete "$QUICKLAUNCH\BleachBit.lnk"
-    Delete "$SMSTARTUP\BleachBit.lnk"
+    Delete "$DESKTOP\${prodname}.lnk"
+    Delete "$QUICKLAUNCH\${prodname}.lnk"
+    Delete "$SMSTARTUP\${prodname}.lnk"
     # Remove Windows Explorer Shell Extension (Shredder)
     DeleteRegKey SHCTX "Software\Classes\${SHRED_REGEX_KEY}"
 

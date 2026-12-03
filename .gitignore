@@ -30,12 +30,12 @@ locale/
 # Windows build
 build/
 dist/
-BleachBit-Portable/
-BleachBit-*-portable.zip
+Flushr-Portable/
+Flushr-*-portable.zip
 upx/
 windows/vcpkg_installed/
-windows/BleachBit*.exe
-windows/BleachBit*.zip
+windows/Flushr*.exe
+windows/Flushr*.zip
 windows/NsisInclude/FilesToInstall.nsh
 windows/NsisInclude/FilesToUninstall.nsh
 windows/NsisInclude/LocaleToInstall.nsh

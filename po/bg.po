@@ -1253,11 +1253,11 @@ msgstr "Избиране на премахвана инсталация на $(^
 #: windows/NsisInclude/NsisMultiUserLang.nsh
 msgctxt "nsis:OLD_WINDOWS_WARNING"
 msgid ""
-"This version of BleachBit requires Windows 10 or later. To download a "
+"This version of Flushr requires Windows 10 or later. To download a "
 "compatible version for your system, click OK. To exit the installer, click "
 "Cancel."
 msgstr ""
-"Това издание на BleachBit изисква Windows 10 или по-нов. За да изтеглите "
+"Това издание на Flushr изисква Windows 10 или по-нов. За да изтеглите "
 "съвместимо издание изберете Добре. За изход от инсталатора изберете Отказ."
 
 #: windows/NsisInclude/NsisMultiUserLang.nsh

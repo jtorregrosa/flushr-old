@@ -136,13 +136,13 @@ jobs:
         run: |
           set PATH=%MSYS_BIN%;%PATH%
           "%PYTHON_EXE%" -u -m windows.setup %SETUP_ARGS%
-          move windows\BleachBit*.exe .
-          move windows\BleachBit*.zip .
+          move windows\Flushr*.exe .
+          move windows\Flushr*.zip .
 
       - name: Show artifact sizes and hashes
         shell: pwsh
         run: |
-          Get-ChildItem BleachBit-* -File | ForEach-Object {
+          Get-ChildItem Flushr-* -File | ForEach-Object {
             "{0,15:N0} bytes  {1}  {2}" -f $_.Length, $_.Name, (Get-FileHash $_.FullName).Hash
           }
 
@@ -154,8 +154,8 @@ jobs:
           # The installer and the portable zip are already compressed
           compression-level: 0
           path: |
-            BleachBit-*-setup.exe
-            BleachBit-*-portable.zip
+            Flushr-*-setup.exe
+            Flushr-*-portable.zip
 
       - name: Upload build artifacts (English installer)
         if: github.ref_type == 'tag'
@@ -165,7 +165,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           path: |
-            BleachBit-*-setup-English.exe
+            Flushr-*-setup-English.exe
 
   windows-deploy:
     needs: [windows-build]

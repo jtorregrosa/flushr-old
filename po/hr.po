@@ -1256,11 +1256,11 @@ msgstr "Odaberite za koje korisnike želite ukloniti $(^NameDA)."
 #: windows/NsisInclude/NsisMultiUserLang.nsh
 msgctxt "nsis:OLD_WINDOWS_WARNING"
 msgid ""
-"This version of BleachBit requires Windows 10 or later. To download a "
+"This version of Flushr requires Windows 10 or later. To download a "
 "compatible version for your system, click OK. To exit the installer, click "
 "Cancel."
 msgstr ""
-"Ova verzija BleachBita zahtijeva Windows 10 ili noviji. Za preuzimanje "
+"Ova verzija Flushra zahtijeva Windows 10 ili noviji. Za preuzimanje "
 "verzije kompatibilne s vašim sustavom kliknite „U redu”. Za izlaz iz "
 "instalacijskog programa kliknite „Odustani”."
 

@@ -1255,11 +1255,11 @@ msgstr "Roghnaigh cé na húsáideoirí ar mhaith leat $(^NameDA a bhaint dóibh
 #: windows/NsisInclude/NsisMultiUserLang.nsh
 msgctxt "nsis:OLD_WINDOWS_WARNING"
 msgid ""
-"This version of BleachBit requires Windows 10 or later. To download a "
+"This version of Flushr requires Windows 10 or later. To download a "
 "compatible version for your system, click OK. To exit the installer, click "
 "Cancel."
 msgstr ""
-"Éilíonn an leagan seo de BleachBit Windows 10 nó níos déanaí. Chun leagan "
+"Éilíonn an leagan seo de Flushr Windows 10 nó níos déanaí. Chun leagan "
 "comhoiriúnach a íoslódáil chun do chóras, cliceáil OK. Chun an suiteálaí a "
 "fhágáil, cliceáil Cealaigh."
 

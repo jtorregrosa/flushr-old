@@ -70,7 +70,7 @@ else:
     GTK_DIR = os.path.join(GTK_LIBDIR, '..', '..')
 NSIS_EXE = 'C:\\Program Files (x86)\\NSIS\\makensis.exe'
 NSIS_ALT_EXE = 'C:\\Program Files\\NSIS\\makensis.exe'
-SHRED_REGEX_KEY = 'AllFilesystemObjects\\shell\\shred.bleachbit'
+SHRED_REGEX_KEY = 'AllFilesystemObjects\\shell\\shred.flushr'
 if not os.path.exists(NSIS_EXE) and os.path.exists(NSIS_ALT_EXE):
     logger.info('NSIS found in alternate location: %s', NSIS_ALT_EXE)
     NSIS_EXE = NSIS_ALT_EXE
@@ -241,15 +241,15 @@ def assert_execute(args, expected_output, timeout=120):
 
 def assert_execute_console():
     """Check the application starts"""
-    logger.info('Checking bleachbit_console.exe starts')
-    assert_execute([r'dist\bleachbit_console.exe', '--gui', '--exit', '--no-uac'],
+    logger.info('Checking flushr_console.exe starts')
+    assert_execute([r'dist\flushr_console.exe', '--gui', '--exit', '--no-uac'],
                    'Success')
 
 
 def assert_execute_comms_check():
     """Check the network stack (requests, TLS, CA bundle)"""
     logger.info('Check the frozen network stack can talk')
-    assert_execute([r'dist\bleachbit_console.exe', '--comms-check', '--no-uac'],
+    assert_execute([r'dist\flushr_console.exe', '--comms-check', '--no-uac'],
                    'FIVE BY FIVE')
 
 
@@ -481,17 +481,19 @@ def build_py2exe():
         manifest = f.read()
     rt_manifest = 24
 
-    # GUI bleachbit.exe
+    # GUI flushr.exe
     gui_target = {
         'script': 'bleachbit.py',
         'icon_resources': [(1, 'windows/bleachbit.ico')],
+        'dest_base': 'flushr',
         'other_resources': [(rt_manifest, 1, manifest)],
         'version_info': version_info
     }
 
-    # Console bleachbit_console.exe
+    # Console flushr_console.exe
     console_target = gui_target.copy()
     console_target['script'] = 'bleachbit_console.py'
+    console_target['dest_base'] = 'flushr_console'
     console_target['internal_name'] = f'{bleachbit.APP_NAME} Console'
 
     options = {
@@ -586,13 +588,13 @@ def build():
     logger.info('Deleting directories build and dist')
     shutil.rmtree('build', ignore_errors=True)
     shutil.rmtree('dist', ignore_errors=True)
-    shutil.rmtree('BleachBit-Portable', ignore_errors=True)
+    shutil.rmtree('Flushr-Portable', ignore_errors=True)
 
     logger.info('Running py2exe')
     copy_file('bleachbit.py', 'bleachbit_console.py')
     build_py2exe()
-    assert_exist('dist\\bleachbit.exe')
-    assert_exist('dist\\bleachbit_console.exe')
+    assert_exist('dist\\flushr.exe')
+    assert_exist('dist\\flushr_console.exe')
     os.remove('bleachbit_console.py')
 
     if not os.path.exists('dist'):
@@ -702,7 +704,7 @@ def build():
         logger.error('%s not found', dll_name)
         sys.exit(1)
 
-    sign_files(('dist\\bleachbit.exe', 'dist\\bleachbit_console.exe'))
+    sign_files(('dist\\flushr.exe', 'dist\\flushr_console.exe'))
 
     assert_execute_console()
 
@@ -1057,13 +1059,13 @@ def keep_font_cache_in_portable(portable_dir):
 def package_portable(settings):
     """Package the portable version"""
     logger.info('Building portable')
-    copy_tree('dist', 'BleachBit-Portable')
-    with open("BleachBit-Portable\\BleachBit.ini", "w", encoding=SetupEncoding) as text_file:
+    copy_tree('dist', 'Flushr-Portable')
+    with open("Flushr-Portable\\flushr.ini", "w", encoding=SetupEncoding) as text_file:
         text_file.write("[Portable]")
-    keep_font_cache_in_portable('BleachBit-Portable')
+    keep_font_cache_in_portable('Flushr-Portable')
 
-    archive('BleachBit-Portable',
-            f'BleachBit-{get_version()}-portable{settings["upx_tag"]}.zip',
+    archive('Flushr-Portable',
+            f'Flushr-{get_version()}-portable{settings["upx_tag"]}.zip',
             settings, use_advzip=True)
 
 
@@ -1087,7 +1089,7 @@ def nsis(opts, exe_name, nsi_path, settings):
 
 def installer_name(settings, lang='', ext='exe'):
     """Return the installer filename for the given language and extension"""
-    return f'windows\\BleachBit-{get_version()}-setup{lang}{settings["upx_tag"]}.{ext}'
+    return f'windows\\Flushr-{get_version()}-setup{lang}{settings["upx_tag"]}.{ext}'
 
 
 def package_installer(settings, nsi_path=r'windows\bleachbit.nsi'):

@@ -88,8 +88,8 @@ PER_USER_INSTALL_DIR = (
     / "BleachBit"
 )
 UNINST_KEY = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\BleachBit"
-SHRED_KEY = r"Software\Classes\AllFilesystemObjects\shell\shred.bleachbit"
-APP_EXES = ("bleachbit.exe", "bleachbit_console.exe")
+SHRED_KEY = r"Software\Classes\AllFilesystemObjects\shell\shred.flushr"
+APP_EXES = ("flushr.exe", "flushr_console.exe")
 
 # ---------------------------------------------------------------- elevation
 

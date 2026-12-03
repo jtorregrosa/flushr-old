@@ -1257,11 +1257,11 @@ msgstr ""
 #: windows/NsisInclude/NsisMultiUserLang.nsh
 msgctxt "nsis:OLD_WINDOWS_WARNING"
 msgid ""
-"This version of BleachBit requires Windows 10 or later. To download a "
+"This version of Flushr requires Windows 10 or later. To download a "
 "compatible version for your system, click OK. To exit the installer, click "
 "Cancel."
 msgstr ""
-"A BleachBit ezen verziójához Windows 10 vagy újabb verzió szükséges. A "
+"A Flushr ezen verziójához Windows 10 vagy újabb verzió szükséges. A "
 "rendszerével kompatibilis verzió letöltéséhez kattintson az OK gombra. A "
 "telepítőből való kilépéshez kattintson a Mégse gombra."
 
